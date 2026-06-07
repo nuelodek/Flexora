@@ -1,0 +1,42 @@
+{
+  "name": "zynema",
+  "version": "2.0.0",
+  "description": "Zynema - Professional Movie & Series Streaming App",
+  "main": "script.js",
+  "scripts": {
+    "start": "http-server",
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync",
+    "cap:open:android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/app": "latest",
+    "@capacitor/core": "latest",
+    "@capacitor/filesystem": "latest",
+    "@capacitor/fullscreen": "latest",
+    "@capacitor/keyboard": "latest",
+    "@capacitor/network": "latest",
+    "@capacitor/screen-reader": "latest",
+    "@capacitor/status-bar": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "http-server": "^14.1.1",
+    "typescript": "^5.0.0"
+  },
+  "keywords": [
+    "movies",
+    "series",
+    "streaming",
+    "pwa",
+    "mobile",
+    "android",
+    "netflix",
+    "capacitor"
+  ],
+  "author": "Zynema Team",
+  "license": "MIT"
+}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Zynema — Stream latest Movies, TV shows & more...</title>
+  <meta name="theme-color" content="#05070f" />
+  <meta name="description" content="Stream, download & track your favorite movies & series with Zynema." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="noiseCanvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════ GLASS TOP NAV ═══════════════ -->
+  <header class="glass-nav" role="banner">
+      <div class="nav-left">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <path d="M3 5l9-3 9 3v12l-9 3-9-3V5z" stroke="#6a6cff" stroke-width="1.6" fill="rgba(106,108,255,.12)"/>
+            <path d="M11 3v16M3 5l9 8 9-8" stroke="#6a6cff" stroke-width="1.4" opacity=".55"/>
+          </svg>
+        </span>
+        <h1 class="logo-text">zynema</h1>
+      </div>
+    <div class="nav-center">
+      <button class="nav-btn active" data-section="home">
+        <svg><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-section="search">
+        <svg><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Search</span>
+      </button>
+      <button class="nav-btn" data-section="downloads">
+        <svg><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Downloads</span>
+      </button>
+      <button class="nav-btn" data-section="watchlist">
+        <svg><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span>Watchlist</span>
+      </button>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn nav-icon-btn" id="searchIconBtn" aria-label="Search">
+        <svg><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════ PAGE SHELL ═══════════════ -->
+  <main class="page-shell" id="pageShell">
+
+    <!-- ── SEARCH OVERLAY ── -->
+    <section id="section-search" class="page-section" aria-label="Search">
+      <div class="search-hero">
+        <h2 class="search-heading">Find your next&nbsp;movie<span class="accent-dot">.</span></h2>
+        <div class="search-bar-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="text" placeholder=" title, genre, actor…" autocomplete="off" spellcheck="false" />
+          <button id="searchSubmitBtn" class="searchglass-search-btn">Search</button>
+        </div>
+      </div>
+      <div id="searchResultsGrid" class="grid-results"></div>
+      <div id="searchEmpty" class="empty-state">
+        <div class="empty-icon"><svg viewBox="0 0 80 80" fill="none"><rect x="8" y="12" width="64" height="46" rx="6" stroke="#3f4060" stroke-width="2.5"/><circle cx="40" cy="35" r="12" stroke="#3f4060" stroke-width="2.5"/><path d="m15 58 10-12 6 8 8-10 15 17" stroke="#3f4060" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>Start typing to search movies &amp; series</p>
+      </div>
+      <div id="searchLoading" class="loading-ring-wrap hidden"><div class="ring"></div></div>
+    </section>
+
+    <!-- ── HOME SECTION ── -->
+    <section id="section-home" class="page-section active" aria-label="Home">
+
+<!-- 🌟 HERO BANNER -->
+        <div class="hero" id="heroBanner">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <h1 class="hero-title" id="heroTitle">Zynema</h1>
+           <div class="hero-meta">
+             <div class="hero-rating" id="heroRating">
+               <span class="rating-value">—</span>
+               <span class="rating-star">
+                 <svg viewBox="0 0 24 24" fill="currentColor" class="star-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+               </span>
+             </div>
+             <div class="hero-genres" id="heroGenres">
+               <!-- Genre chips will be inserted here -->
+             </div>
+           </div>
+           <div class="hero-actions">
+             <button class="btn-primary hero-play" id="heroPlayBtn" disabled>
+               <span>Watch Now</span>
+             </button>
+             <button class="btn-ghost hero-info" id="heroInfoBtn" disabled>
+               <span>More Info</span>
+             </button>
+           </div>
+         </div>
+         <div class="hero-indicators" id="heroIndicators"></div>
+       </div>
+
+       <!-- Dynamic carousels will be inserted here by script -->
+     </section>
+
+    <!-- ── DOWNLOADS SECTION ── -->
+    <section id="section-downloads" class="page-section" aria-label="Downloads">
+      <div class="section-header-page">
+        <h2 class="page-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Downloads</h2>
+        <button class="btn-delete-all hidden" id="clearDownloadsBtn">Clear All</button>
+      </div>
+      <div id="downloadsList" class="downloads-list">
+        <div class="empty-state" id="dlEmptyState">
+          <div class="empty-icon"><svg viewBox="0 0 80 80" fill="none"><rect x="8" y="12" width="64" height="46" rx="6" stroke="#3f4060" stroke-width="2.5"/><path d="M40 32v16m-5-5l5 5 5-5" stroke="#3f4060" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p>No downloads yet. Explore movies and start downloading!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WATCHLIST SECTION ── -->
+    <section id="section-watchlist" class="page-section" aria-label="Watchlist">
+      <div class="section-header-page">
+        <h2 class="page-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Watchlist</h2>
+        <button class="btn-delete-all hidden" id="clearWatchlistBtn">Clear All</button>
+      </div>
+      <div id="watchlistGrid" class="grid-results watchlist-grid"></div>
+      <div class="empty-state" id="wlEmptyState">
+        <div class="empty-icon"><svg viewBox="0 0 80 80" fill="none"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="#3f4060" stroke-width="2.5" fill="rgba(106,108,255,.1)"/></svg></div>
+        <p>Your watchlist is empty.<br>Tap the bookmark on any title to save it here.</p>
+      </div>
+    </section>
+
+  </main><!-- /page-shell -->
+
+<!-- ═══════════════ MOVIE DETAIL MODAL ═══════════════ -->
+    <div class="modal-overlay hidden" id="detailModal" role="dialog" aria-modal="true" aria-label="Movie Details">
+     <button class="modal-close" id="modalCloseBtn" aria-label="Close">
+       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+     </button>
+     <div class="modal-card" id="modalCard">
+       <!-- backdrop -->
+       <div class="modal-backdrop" id="modalBackdrop">
+         <img id="modalBackdropImg" src="" alt="" />
+         <div class="modal-backdrop-vignette"></div>
+       </div>
+
+       <div class="modal-body">
+         <!-- top: meta + quick actions -->
+         <div class="modal-top">
+           <div class="modal-poster" id="modalPosterWrap">
+             <img id="modalPosterImg" src="" alt="" loading="lazy" />
+             <div class="modal-poster-overlay">
+               <button class="btn-primary btn-postmodal-play" id="detailPlayBtn">
+                 <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+               </button>
+             </div>
+           </div>
+           <div class="modal-info">
+             <h2 class="modal-title" id="modalTitle"></h2>
+             <p class="modal-meta" id="modalMeta"></p>
+             <div class="modal-ratings" id="modalRatings">
+               <span class="imdb-badge" id="modalImdbBadge">IMDb <span id="imdbRatingValue">—</span></span>
+               <span class="meta-badge" id="modalMetaBadge"></span>
+             </div>
+             <div class="modal-genres" id="modalGenres"></div>
+             <div class="modal-subtitles" id="modalSubtitles"></div>
+           </div>
+         </div>
+
+         <!-- Action Buttons -->
+         <div class="modal-actions">
+           <button class="modal-action-btn primary" id="detailPlayBtn2">
+             <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="5 3 17 10 5 17 5 3"/></svg> Watch Now
+           </button>
+           <button class="modal-action-btn" id="detailWLBtn">
+             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 2H3a2 2 0 0 0 0 4v14a2 2 0 0 0 2-2h14a2 2 0 0 0 0-2V4a2 2 0 0 0-2-2z"/></svg> Watchlist
+           </button>
+         </div>
+
+         <!-- Series Selection (for TV series) -->
+         <div class="series-selector" id="seriesSelector" style="display:none">
+           <div class="selector-row">
+             <select class="season-select" id="seasonSelect"></select>
+             <select class="episode-select" id="episodeSelect"></select>
+           </div>
+         </div>
+
+<!-- Tabs -->
+          <div class="detail-tabs" id="detailTabs">
+            <button class="detail-tab active" data-tab="about">About</button>
+            <button class="detail-tab" data-tab="episodes">Episodes</button>
+            <button class="detail-tab" data-tab="cast">Cast</button>
+            <button class="detail-tab" data-tab="related">Related</button>
+          </div>
+
+          <!-- Tab Content -->
+          <div class="detail-content">
+            <!-- About Tab -->
+            <div class="detail-tab-panel active" id="tab-about">
+              <h3 class="modal-section-title">Synopsis</h3>
+              <p class="modal-description" id="modalDescription">—</p>
+              <h3 class="modal-section-title">Screenshots</h3>
+              <div class="modal-stills" id="modalStillsWrap">
+                <div class="still-scroll" id="modalStills"></div>
+              </div>
+            </div>
+
+            <!-- Episodes Tab -->
+            <div class="detail-tab-panel" id="tab-episodes" style="display:none">
+              <div class="media-tabs" id="mediaTabs"></div>
+              <div class="media-content" id="mediaContent"></div>
+            </div>
+
+            <!-- Cast Tab -->
+            <div class="detail-tab-panel" id="tab-cast" style="display:none">
+              <h3 class="modal-section-title">Top Cast</h3>
+              <div class="cast-grid" id="modalCast"></div>
+            </div>
+
+            <!-- Related Tab -->
+            <div class="detail-tab-panel" id="tab-related" style="display:none">
+              <h3 class="modal-section-title">You May Also Like</h3>
+              <div class="related-grid" id="modalRecs">
+                <div class="recs-grid"></div>
+              </div>
+            </div>
+          </div>
+       </div>
+     </div>
+   </div>
+
+<!-- ═══════════════ PLAYER OVERLAY ═══════════════ -->
+   <div class="modal-overlay player-overlay hidden" id="playerOverlay" role="dialog" aria-modal="true" aria-label="Video Player">
+    <div class="player-wrap" id="playerWrap">
+      <video id="videoPlayer" playsinline preload="metadata"></video>
+    </div>
+  </div>
+
+  <!-- ═══════════════ BOTTOM NAV MOBILE ═══════════════ -->
+  <nav class="bottom-nav" id="bottomNav" role="navigation" aria-label="Main Navigation">
+    <button class="nav-btn bnav-item active" data-section="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn bnav-item" data-section="search" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+    </button>
+    <button class="nav-btn bnav-item" data-section="watchlist" aria-label="Watchlist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>Watchlist</span>
+    </button>
+    <button class="nav-btn bnav-item" data-section="downloads" aria-label="Downloads">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Downloads</span>
+    </button>
+  </nav>
+
+  <!-- Bottom Navigation for Mobile -->
+  <nav class="bottom-nav">
+    <button class="nav-btn bnav-item active" data-section="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn bnav-item" data-section="search" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+    </button>
+    <button class="nav-btn bnav-item" data-section="watchlist" aria-label="Watchlist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>List</span>
+    </button>
+    <button class="nav-btn bnav-item" data-section="downloads" aria-label="Downloads">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>DL</span>
+    </button>
+  </nav>
+
+  <script src="player.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

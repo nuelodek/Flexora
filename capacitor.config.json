@@ -1,0 +1,35 @@
+{
+  "appId": "com.zynema.streaming",
+  "appName": "Zynema",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "automatic"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": false,
+    "useLegacyWebView": false
+  },
+  "plugins": {
+    "App": {
+      "onBackButton": "enable"
+    },
+    "Fullscreen": {
+      "enabled": true
+    },
+    "StatusBar": {
+      "style": "dark",
+      "backgroundColor": "#05070f",
+      "overlaysWebView": false
+    },
+    "SplashScreen": {
+      "launchShowDuration": 3000,
+      "backgroundColor": "#05070f",
+      "showSpinner": true,
+      "spinnerColor": "#7c3aed"
+    }
+  }
+}
